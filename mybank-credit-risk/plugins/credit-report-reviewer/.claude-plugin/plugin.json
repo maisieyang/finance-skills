@@ -1,0 +1,6 @@
+{
+  "name": "credit-report-reviewer",
+  "version": "0.1.0",
+  "description": "信审员征信审查辅助：自动拉征信、跑硬规则、识别软风险、生成核查结论草稿（待信审员确认）",
+  "author": { "name": "Risk Engineering @ MyBank" }
+}

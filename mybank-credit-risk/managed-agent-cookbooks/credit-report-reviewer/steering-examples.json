@@ -1,0 +1,18 @@
+[
+  {
+    "event": "Process credit check: application_id=APP_2026A001, product_code=PCL-2025-Q2",
+    "description": "标准触发：workflow engine 在申请进入「征信核查」节点时发出。最常见的入口"
+  },
+  {
+    "event": "Reprocess credit check: application_id=APP_2026A001, reason=policy_update, new_policy_version=PCL-2025-Q3",
+    "description": "政策版本升级后，对存量待审申请重新评估。注意 reason 字段被审计追溯"
+  },
+  {
+    "event": "Process credit check: application_id=APP_2026A042, escalate_to_human=true, reason=客户经理预判复杂",
+    "description": "客户经理预判复杂申请直接申请人工复核通道——agent 仍要跑完所有规则，但 summary.suggested_action 会被强制为「建议人工复核」"
+  },
+  {
+    "event": "Batch reprocess credit checks: application_ids=[APP_2026A001,APP_2026A002,APP_2026A003], reason=quarterly_audit",
+    "description": "季度审计批量回查。workflow engine 应该 fan-out 为 3 个独立 steering event，不是一个 agent 处理 3 个"
+  }
+]

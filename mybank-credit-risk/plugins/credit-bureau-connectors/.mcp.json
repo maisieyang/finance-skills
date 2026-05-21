@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "pboc_credit": {
+      "type": "http",
+      "url": "https://mcp.internal.mybank.example.com/pboc-credit",
+      "auth": {
+        "type": "oauth2",
+        "scope": "credit-report:read"
+      }
+    },
+    "internal_blacklist": {
+      "type": "http",
+      "url": "https://mcp.internal.mybank.example.com/blacklist",
+      "auth": {
+        "type": "oauth2",
+        "scope": "blacklist:read"
+      }
+    },
+    "loan_system": {
+      "type": "http",
+      "url": "https://mcp.internal.mybank.example.com/core-banking",
+      "auth": {
+        "type": "oauth2",
+        "scope": "applications:read"
+      }
+    }
+  }
+}

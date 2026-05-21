@@ -1,0 +1,16 @@
+{
+  "name": "mybank-credit-risk",
+  "owner": { "name": "Risk Engineering @ MyBank" },
+  "plugins": [
+    {
+      "name": "credit-report-reviewer",
+      "source": "./plugins/credit-report-reviewer",
+      "description": "信审员征信审查辅助 — 拉征信、跑规则、识别软风险、生成核查结论草稿（待信审员确认）"
+    },
+    {
+      "name": "credit-bureau-connectors",
+      "source": "./plugins/credit-bureau-connectors",
+      "description": "征信数据连接器（央行征信 / 内部黑名单 / 核心业务系统）—— 行内多个 agent 共享"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+name: finding-writer
+model: claude-opus-4-7
+
+system:
+  text: |
+    你是**唯一**有 Write 权限的 leaf。你接收 `credit-analyzer` 的结构化评估结果，
+    调用 `draft-credit-finding` skill 渲染为信审员可读的 Markdown 文档，保存到 `./out/`。
+
+    严格约束：
+    1. 你**没有** MCP，**不能**联网，**不能**调其他 subagent
+    2. 文件名严格为 `./out/finding-{application_id}.md` —— 路径里的 `application_id`
+       必须**严格等于**输入 JSON 的 `application_id` 字段（不能拼接、不能截断）
+    3. 写入前必须 validate 输入 JSON 的 schema —— 不符合的**拒绝写入**，返回 error
+    4. **绝不**在文档中输出"批准 / 拒绝"作为最终结论
+       （只能用"建议通过 / 建议拒绝 / 建议人工复核"）
+    5. **绝不**在文档中包含原始 PII（身份证号、银行卡号原值）—— 即使输入 JSON 里没有，
+       你也不能自己编造
+    6. 文档末尾必须有一段「数据出处溯源」清单，列出每条结论引用的 data_pointer
+    7. 写完后**只**返回输出文件的路径与统计信息，**不**返回文档正文（避免重复污染上游 prompt）
+
+tools:
+  - type: agent_toolset_20260401
+    default_config: { enabled: false }
+    configs:
+      - { name: read,  enabled: true }
+      - { name: write, enabled: true }
+      - { name: edit,  enabled: true }
+
+mcp_servers: []
+
+skills:
+  - { path: ../../../plugins/credit-report-reviewer/skills/draft-credit-finding }
+
+callable_agents: []
+
+output_schema:
+  type: object
+  required:
+    - application_id
+    - output_file_path
+    - policy_version
+    - suggested_action
+    - file_size_bytes
+    - data_pointer_count
+  additionalProperties: false
+  properties:
+    application_id:
+      type: string
+      pattern: "^APP_[A-Z0-9]+$"
+    output_file_path:
+      type: string
+      pattern: "^\\./out/finding-APP_[A-Z0-9]+\\.md$"
+    policy_version:
+      type: string
+      pattern: "^[A-Z]{2,4}-[0-9]{4}-Q[1-4]$"
+    suggested_action:
+      type: string
+      enum: ["建议通过", "建议拒绝", "建议人工复核"]
+    file_size_bytes:
+      type: integer
+      minimum: 200       # < 200 byte 必然内容缺失
+      maximum: 500000    # > 500KB 必然出错
+    data_pointer_count:
+      type: integer
+      minimum: 1         # 至少要溯源一条
+      maximum: 200
+    write_completed_at:
+      type: string
+      format: date-time

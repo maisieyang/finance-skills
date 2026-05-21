@@ -1,0 +1,42 @@
+# Credit Report Reviewer — managed-agent cookbook
+# Source of truth: ../../plugins/credit-report-reviewer/agents/credit-report-reviewer.md
+# 同一份 agent.md 被 Cowork plugin 和这个 Managed Agent 两个 surface 共享。
+
+name: credit-report-reviewer
+model: claude-opus-4-7
+
+system:
+  file: ../../plugins/credit-report-reviewer/agents/credit-report-reviewer.md
+  append: |
+
+    ---
+
+    ## Headless 部署补充说明（仅 Managed Agent 模式生效）
+
+    你在 Managed Agent 模式下运行，没有交互式 UI。
+
+    - 由 workflow engine 通过 steering event 触发，event 内含 `application_id`
+    - 最终产物保存到 `./out/finding-{application_id}.md`
+    - 中间结构化结果（征信解析 JSON / 规则评估 JSON）暂存到 `./out/intermediate/`，供审计回溯
+    - **你（orchestrator）不直接调用任何 MCP** —— 所有数据获取必须委托给 `data-fetcher` subagent
+    - **你不直接写文件** —— 最终输出必须委托给 `finding-writer` subagent
+    - 任一 subagent 返回 schema 验证失败 → 立即终止，不要重试，不要降级，回报 workflow engine 错误信息
+    - 完成后 emit 结构化事件给上游 workflow engine，事件含 `application_id` 和 `suggested_action`
+
+tools:
+  - type: agent_toolset_20260401
+    default_config: { enabled: false }
+    configs:
+      - { name: read, enabled: true }
+      - { name: grep, enabled: true }
+      - { name: glob, enabled: true }
+
+mcp_servers: []   # 顶层 orchestrator 完全无 MCP —— PII 隔离的纵深防御（见 TR-006）
+
+skills:
+  - { from_plugin: ../../plugins/credit-report-reviewer }
+
+callable_agents:
+  - { manifest: ./subagents/data-fetcher.yaml }     # 唯一持有 MCP 的 leaf
+  - { manifest: ./subagents/credit-analyzer.yaml }  # 纯计算，无 MCP 无 Write
+  - { manifest: ./subagents/finding-writer.yaml }   # 唯一持有 Write 的 leaf

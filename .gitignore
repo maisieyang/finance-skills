@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# User-local plugin configs (upstream convention)
+*.local.md
+
+# Python (used by financial-services/scripts)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / npm (in case any local tooling is added)
+node_modules/
+
+# Empty local scratch dir
+.qodo/

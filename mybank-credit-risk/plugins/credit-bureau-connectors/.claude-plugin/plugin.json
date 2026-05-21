@@ -1,0 +1,6 @@
+{
+  "name": "credit-bureau-connectors",
+  "version": "0.1.0",
+  "description": "征信数据连接器：央行征信 / 内部黑名单 / 核心业务系统 —— 行内多个 agent 共享",
+  "author": { "name": "Risk Engineering @ MyBank" }
+}
