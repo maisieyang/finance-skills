@@ -1,7 +1,15 @@
 # finance-skills
 
-> 一份关于「通用 LLM 平台怎么进入一个垂直行业」的学习与设计练习。
+> 一份关于「通用 LLM 平台怎么进入一个垂直行业」的研究与落地实践。
 > 案例选了金融。
+
+**造了什么**：[`mybank-credit-risk/`](mybank-credit-risk/) —— 在「中国银行个人消费贷征信核查」场景从零手写的垂直 plugin MVP：1 个 agent + 4 个 skill + 共享征信 MCP connectors plugin + managed-agent cookbook（1 agent + 3 subagents）+ 5 条显式 tradeoff 记录 + 私有 marketplace。
+
+**跑在哪**：跑在自建的 [OpenHarness](https://github.com/maisieyang/build-my-own-harness) 上——harness 是基座，plugin 是垂直落地，「基座 + 插件」这条路是通的。
+
+**方法论沉淀**：[`PLAYBOOK.md`](PLAYBOOK.md) —— 行业无关的 5-Phase 检查表，下一个行业（法律 / 医疗 / 保险）重跑即可。
+
+其余部分（`financial-services/`）是对 Anthropic 开源垂直方案的完整研读材料——上游的作品，不是本仓的产出。
 
 ## 为什么有这个仓库
 
