@@ -43,15 +43,13 @@ plugins/
 2. `plugins/credit-report-reviewer/skills/apply-credit-rules/SKILL.md`
    —— **行业专家深度知识的样子**（连3累6、DBR 算法、政策豁免……）
 3. `01-tradeoffs.md`
-   —— 设计这个 plugin 时被迫做出的 5 个 PM 决策，每条带"什么会让我们改回去"
+   —— 设计这个 plugin 时被迫做出的 6 个 PM 决策，每条带"什么会让我们改回去"
 
 ## 与 Anthropic 官方 financial-services 的关系
 
-兄弟目录 `../financial-services/` 是 Anthropic 官方仓的本地副本，作为对照参考。这个 mybank-credit-risk 是**按它的设计 pattern 在中国银行场景下的最小复刻**：
+这个 mybank-credit-risk 参考了 Anthropic 开源的 [`financial-services`](https://github.com/anthropics/financial-services)，并按其设计 pattern 在中国银行场景下从零实现：
 
 - mirror 了 agent-plugin / vertical-plugin 的拆分
 - mirror 了 `tools:` 白名单 + guardrail + Skill 调用的结构
 - 但是**所有内容是中文**（终端用户是中国信审员）
 - 数据连接是内网 MCP（不是 FactSet 这种公开金融数据商）
-
-读这份 + 读 `../financial-services/plugins/agent-plugins/earnings-reviewer/agents/earnings-reviewer.md`，可以对比看出"同一套机制在不同行业上的样子"。

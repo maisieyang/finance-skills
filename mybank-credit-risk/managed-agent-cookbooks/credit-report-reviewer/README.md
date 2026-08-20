@@ -6,18 +6,9 @@
 
 > **设计哲学**：Anthropic / 我们都不在「agent 是什么」上分叉，只在「agent 在哪跑」上分叉。
 
-## 部署
+## 运行状态
 
-```bash
-export ANTHROPIC_API_KEY=sk-ant-...
-export PBOC_CREDIT_MCP_URL=https://mcp.internal.mybank.example.com/pboc-credit
-export INTERNAL_BLACKLIST_MCP_URL=https://mcp.internal.mybank.example.com/blacklist
-export LOAN_SYSTEM_MCP_URL=https://mcp.internal.mybank.example.com/core-banking
-
-# 假设部署脚本结构同 Anthropic financial-services 仓
-# （本仓暂未实现 deploy-managed-agent.sh，需自己实现或参照 Anthropic 的脚本）
-../../scripts/deploy-managed-agent.sh credit-report-reviewer
-```
+这份 cookbook 展示 managed-agent 的配置与权限拆分，本仓库不提供生产部署脚本。实际在 OpenHarness 上的接入与运行过程见 [`02-dogfood-run.md`](../../02-dogfood-run.md)；如果要研究参考实现的部署机制，可直接查看上游的 [`deploy-managed-agent.sh`](https://github.com/anthropics/financial-services/blob/96bc961/scripts/deploy-managed-agent.sh)。
 
 ## Security Tier: **HIGH**
 
@@ -80,7 +71,7 @@ emit_back_to: <workflow_callback_url>
 | `manual-escalation` | `suggested_action == "建议人工复核"` |
 | `customer-appeal` | 客户对 finding 提出异议 |
 
-orchestrator 脚本（参照 Anthropic `scripts/orchestrate.py`）负责把 `handoff_request` 路由到对应 agent 的新 steering event。Named agent 之间**不直接互相调用**——这是 Anthropic 强调的安全模式，我们沿用。
+orchestrator 脚本（可对照上游的 [`scripts/orchestrate.py`](https://github.com/anthropics/financial-services/blob/96bc961/scripts/orchestrate.py)）负责把 `handoff_request` 路由到对应 agent 的新 steering event。Named agent 之间**不直接互相调用**——这是 Anthropic 强调的安全模式，我们沿用。
 
 ## 与 Cowork plugin 形态的差异（核心学习点）
 

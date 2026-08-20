@@ -44,9 +44,3 @@
 
 - **终端时刻(6-07)**:自己写的 plugin,工作在自己写的 harness 上,产出一份看上去很专业的信审报告。三个月的两条线(build-my-own-harness、finance-skills)在这一屏合流。当天原话:"我想要做的事:harness 的基座可以接上一层的 plugin,这个可以去到各个垂直行业——现在这一条链路已经跑通了。"
 - **用户时刻(D38.8)**:dogfood 关门后,以真实用户身份用空参数 `/<skill>` 打 qwen3.7-max,吃了 400(thinking-mode 拒收 2-message envelope)。修复走了协议级(synth envelope 恒为 3 消息)而非 provider 特判——"自己当自己 harness 的用户"暴露了 dogfood 脚本覆盖不到的路径。
-
-## 指针
-
-- 机制层逐步证据:OH 仓 `learnings/phase-18.md` §1(setup / 碰撞测试 / 三个 drift)、`learnings/phase-19.md` §1(双 plugin tree / plugin_discovered 事件 / namespaced 触发)
-- 边界决策:OH 仓 `decisions/38-phase-18-boundary.md`、`decisions/39-phase-19-boundary.md`(含 D39.9 的 .mcp.json 出 scope)
-- 本仓:`01-tradeoffs.md`(造 plugin 时的 5 条架构决策)、`PLAYBOOK.md`(事后抽的跨行业方法论)
